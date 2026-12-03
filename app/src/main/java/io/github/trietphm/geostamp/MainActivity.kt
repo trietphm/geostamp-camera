@@ -64,6 +64,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
@@ -329,7 +331,11 @@ fun CameraScreen() {
                             val view = Intent(Intent.ACTION_VIEW)
                                 .setDataAndType(uri, "image/jpeg")
                                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                            runCatching { context.startActivity(view) }
+                            try {
+                                context.startActivity(view)
+                            } catch (e: Exception) {
+                                Toast.makeText(context, "No app to open photos", Toast.LENGTH_SHORT).show()
+                            }
                         }
                     }
             ) {
@@ -347,6 +353,7 @@ fun CameraScreen() {
                     .clip(CircleShape)
                     .background(if (busy) Color.Gray else Color.White)
                     .clickable(enabled = !busy) { takePhoto() }
+                    .semantics { contentDescription = "Take photo" }
             )
 
             // Flip camera
@@ -355,6 +362,7 @@ fun CameraScreen() {
                     .size(56.dp)
                     .clip(CircleShape)
                     .background(Color.DarkGray)
+                    .semantics { contentDescription = "Switch camera" }
                     .clickable(enabled = canFlip && !busy) {
                         lensFacing = if (lensFacing == CameraSelector.LENS_FACING_BACK) {
                             CameraSelector.LENS_FACING_FRONT
