@@ -47,6 +47,11 @@ jobs:
           gradle assembleRelease --stacktrace
           cp app/build/outputs/apk/release/app-release.apk "geostamp-camera-${GITHUB_REF_NAME}.apk"
 
+      - name: Verify APK signature
+        run: |
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs "geostamp-camera-${GITHUB_REF_NAME}.apk" | tee certs.txt
+          grep -q "CN=Triet Pham" certs.txt
+
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
