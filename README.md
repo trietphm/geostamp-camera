@@ -18,7 +18,7 @@ A small Android camera app in the style of Timemark. Every photo gets a stamp bu
 - CameraX 1.7 (`camera-core`, `camera2`, `lifecycle`, `view`)
 - Google Play services location 21.4 for GPS, Android `Geocoder` for the address
 - AndroidX ExifInterface for metadata
-- AGP 9.5.3, Kotlin 2.5.0, Gradle 9.9.3, compileSdk/targetSdk 37, minSdk 29 (Android 10)
+- AGP 9.5.3, Kotlin 2.5.0, Gradle 9.9.3, compileSdk 37.2, targetSdk 37, minSdk 29 (Android 10)
 
 ## Code map
 
@@ -32,7 +32,7 @@ A small Android camera app in the style of Timemark. Every photo gets a stamp bu
 
 Easiest path: open the `GeoStampCamera` folder in Android Studio, let it sync, plug in a phone with USB debugging on, and press Run.
 
-From the command line you need a JDK 17+ and the Android SDK (platform 37). The Gradle wrapper jar is not checked in, so generate it once with a local Gradle install, then build:
+From the command line you need a JDK 17+ and the Android SDK (platform 37.2). The Gradle wrapper jar is not checked in, so generate it once with a local Gradle install, then build:
 
 ```sh
 gradle wrapper --gradle-version 9.9.3
