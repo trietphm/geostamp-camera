@@ -40,18 +40,22 @@ for node in re.findall(r"<node [^>]*>", sys.stdin.read()):
 
 gps() { adb emu geo fix "$LNG" "$LAT" "$ALT" >/dev/null; }
 
+# Match the device time zone to the demo location (emulator images allow adb root).
+TZ_ID=${TZ_ID:-America/Los_Angeles}
+adb root >/dev/null && adb wait-for-device
+adb shell settings put global auto_time_zone 0
+adb shell setprop persist.sys.timezone "$TZ_ID"
+adb shell date
+
 # Clean status bar.
 adb shell settings put global sysui_demo_allowed 1
 demo() { adb shell am broadcast -a com.android.systemui.demo -e command "$@" >/dev/null; }
 demo enter
-demo clock -e hhmm 0941
+demo clock -e hhmm "$(adb shell date +%H%M | tr -d "\r")"
 demo battery -e level 100 -e plugged false
-demo network -e wifi show -e level 4
-demo network -e mobile show -e datatype none -e level 4
+demo network -e wifi show -e level 4 -e fully true
+demo network -e mobile show -e datatype none -e level 4 -e fully true
 demo notifications -e visible false
-
-# Match the device time zone to the demo location.
-adb shell service call alarm 3 s16 America/Los_Angeles >/dev/null || true
 
 # Install with all runtime permissions granted, then seed the note before first launch.
 adb install -r -g "$APK"
