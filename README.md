@@ -56,6 +56,10 @@ The `Release APK` workflow builds a signed APK and publishes it as a GitHub rele
 
 Signing needs four repository secrets: `SIGNING_KEYSTORE_BASE64`, `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS`, `SIGNING_KEY_PASSWORD`. Without them only the release workflow fails, normal builds still work.
 
+## Store screenshots
+
+Run the `Screenshots` workflow from the Actions tab. It boots an emulator, fakes a GPS fix at the Golden Gate Bridge, takes a photo, and uploads the results as the `screenshots` artifact. Review them, then copy them into `fastlane/metadata/android/en-US/images/phoneScreenshots/`. Location, note and time zone can be changed with the `LNG`, `LAT`, `ALT`, `NOTE` and `TZ_ID` variables in `scripts/take-screenshots.sh`.
+
 ## Ideas for next steps
 
 - Templates (different stamp layouts and colors), choose stamp position
