@@ -1,4 +1,4 @@
-package com.example.geostamp
+package io.github.trietphm.geostamp
 
 import android.Manifest
 import android.content.Context

@@ -1,0 +1,1 @@
+First release: time, date, address, GPS and note stamped on photos, with GPS EXIF data.

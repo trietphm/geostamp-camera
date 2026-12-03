@@ -1,0 +1,20 @@
+<p>GeoStamp Camera adds a clear, readable stamp to every photo you take, so you always know when and where it was shot. Useful for site inspections, deliveries, field work, attendance, or just keeping a record.</p>
+
+<p><b>Printed on each photo</b></p>
+<ul>
+<li>Time, date and weekday</li>
+<li>Street address</li>
+<li>GPS coordinates, altitude and accuracy</li>
+<li>Your own note, for example a project or site name</li>
+</ul>
+
+<p><b>Features</b></p>
+<ul>
+<li>Live preview shows the stamp exactly as it will be saved</li>
+<li>GPS position and time are also written into the photo's EXIF data</li>
+<li>Front and back camera, portrait and landscape</li>
+<li>Photos saved to Pictures/GeoStamp, visible in any gallery</li>
+<li>No Google Play services, no ads, no tracking, no internet permission</li>
+</ul>
+
+<p>The street address uses the phone's built-in geocoder. On phones without one, the stamp shows coordinates only.</p>

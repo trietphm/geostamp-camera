@@ -1,0 +1,1 @@
+Camera that stamps time, date, address and GPS coordinates on your photos

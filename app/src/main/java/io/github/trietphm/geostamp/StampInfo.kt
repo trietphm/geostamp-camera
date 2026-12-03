@@ -1,4 +1,4 @@
-package com.example.geostamp
+package io.github.trietphm.geostamp
 
 import android.location.Location
 import android.text.format.DateFormat

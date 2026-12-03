@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.geostamp"
+    namespace = "io.github.trietphm.geostamp"
     compileSdk {
         version = release(37) {
             minorApiLevel = 2
@@ -12,17 +12,38 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.geostamp"
+        applicationId = "io.github.trietphm.geostamp"
         minSdk = 29
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
     }
 
+    // CI signs GitHub release APKs with these secrets. Without them (F-Droid, local builds)
+    // the release APK is left unsigned, and F-Droid signs it with its own key.
+    val keystorePath = System.getenv("SIGNING_KEYSTORE_PATH")
+    signingConfigs {
+        if (keystorePath != null) {
+            create("release") {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("SIGNING_STORE_PASSWORD")
+                keyAlias = System.getenv("SIGNING_KEY_ALIAS")
+                keyPassword = System.getenv("SIGNING_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (keystorePath != null) signingConfig = signingConfigs.getByName("release")
         }
+    }
+
+    // Drop the Google-encrypted dependency blob from the APK. F-Droid and IzzyOnDroid flag it.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
     }
 
     compileOptions {
@@ -52,6 +73,5 @@ dependencies {
     implementation("androidx.camera:camera-lifecycle:$cameraX")
     implementation("androidx.camera:camera-view:$cameraX")
 
-    implementation("com.google.android.gms:play-services-location:21.4.0")
     implementation("androidx.exifinterface:exifinterface:1.4.2")
 }
