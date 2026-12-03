@@ -2,6 +2,10 @@
 
 A small Android camera app in the style of Timemark. Every photo gets a stamp burned into its bottom-left corner with the time, date, weekday, street address, GPS coordinates, altitude, accuracy and an optional note. The same data is also written into the JPEG's EXIF (GPS, date taken, description).
 
+| Camera with live stamp | Saved photo | Note on photos |
+|---|---|---|
+| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="240" alt="Camera screen with the live stamp"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg" width="240" alt="Saved photo with the stamp burned in"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="240" alt="Editing the note printed on photos"> |
+
 ## Features
 
 - Live camera preview (CameraX) with the stamp overlaid exactly as it will appear in the saved photo
